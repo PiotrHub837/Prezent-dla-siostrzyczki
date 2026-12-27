@@ -1,10 +1,10 @@
-```html
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prezent dla Heleny ❤️</title>
+<title>Prezent dla Helenki ❤️</title>
 
 <style>
 * {
@@ -13,294 +13,406 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: Arial, sans-serif;
-  background: #ffe4ef;
-  color: #79334f;
+  color: white;
+  background: linear-gradient(145deg, #ff9aaf, #d66bba, #8b70d8);
   text-align: center;
 }
 
-button {
-  cursor: pointer;
-}
-
-/* EKRAN BLOKADY */
-
 #lockscreen {
   min-height: 100vh;
-  width: 100%;
-  background: linear-gradient(160deg,#f8b5ce,#e879a5,#a94c80);
-  color: white;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 25px 15px;
-  position: relative;
-  overflow: hidden;
 }
 
 .clock {
-  font-size: 75px;
-  font-weight: 200;
-  letter-spacing: 2px;
-}
-
-.date {
-  font-size: 18px;
-  margin-bottom: 35px;
-}
-
-#lockscreen h2 {
-  font-size: 24px;
+  font-size: 65px;
+  font-weight: 300;
   margin-bottom: 5px;
 }
 
-.subtitle {
-  opacity: .9;
-  margin-bottom: 25px;
+.date {
+  font-size: 17px;
+  margin-bottom: 55px;
 }
 
-.pin-dots {
+.lock-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.lock-title {
+  font-size: 20px;
+  margin-bottom: 22px;
+}
+
+.dots {
   display: flex;
-  gap: 12px;
-  margin: 15px 0 25px;
+  gap: 13px;
+  margin-bottom: 30px;
 }
 
-.pin-dots span {
-  width: 13px;
-  height: 13px;
-  border: 2px solid white;
+.dot {
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
+  border: 2px solid white;
+  background: transparent;
 }
 
-.pin-dots span.filled {
+.dot.filled {
   background: white;
 }
 
 .keypad {
   display: grid;
-  grid-template-columns: repeat(3,72px);
-  gap: 13px;
+  grid-template-columns: repeat(3, 65px);
+  gap: 14px 22px;
   justify-content: center;
+  margin: 10px auto;
 }
 
-.keypad button {
-  width: 72px;
-  height: 72px;
+.key {
+  width: 65px;
+  height: 65px;
+  border: 1px solid rgba(255,255,255,0.4);
   border-radius: 50%;
-  border: 1px solid #ffffff80;
-  background: #ffffff35;
+  background: rgba(255,255,255,0.18);
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.key:active {
+  background: rgba(255,255,255,0.4);
+  transform: scale(0.92);
+}
+
+.empty-key {
+  width: 65px;
+  height: 65px;
+}
+
+.delete-key {
+  width: 65px;
+  height: 65px;
+  border: none;
+  background: transparent;
   color: white;
   font-size: 27px;
-  margin: 0;
+  cursor: pointer;
 }
 
-.keypad button:active {
-  background: #ffffff85;
-}
-
-.keypad .zero {
-  grid-column: 2;
-}
-
-.delete-pin {
-  background: transparent;
-  border: 1px solid white;
-  color: white;
-  padding: 12px 20px;
-  border-radius: 25px;
-  margin-top: 20px;
-  font-size: 15px;
-}
-
-#pinerror {
-  min-height: 22px;
-  color: white;
+.error {
+  height: 22px;
+  margin-top: 12px;
   font-size: 14px;
 }
 
-/* PREZENT */
-
 #gift {
   display: none;
-  padding: 20px 0;
-  background: linear-gradient(135deg,#ffe0ec,#ffc4d8,#fff0f5);
   min-height: 100vh;
+  padding: 35px 18px;
 }
 
-header {
-  padding: 25px 10px;
+.gift-card {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 28px 20px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
 }
 
 h1 {
-  color: #c03970;
+  font-size: 34px;
 }
 
-.container {
-  width: 90%;
-  max-width: 550px;
-  margin: 20px auto;
-  padding: 25px;
-  background: rgba(255,255,255,.92);
-  border-radius: 22px;
-  box-shadow: 0 8px 25px #d77b9b55;
+h2 {
+  margin-top: 25px;
 }
 
-.container h2 {
-  color: #c03970;
-}
-
-.container p {
+p {
   line-height: 1.7;
+  font-size: 17px;
 }
 
-.action {
-  background: #e85d91;
-  color: white;
+.gift-button {
   border: none;
+  border-radius: 25px;
   padding: 13px 22px;
-  border-radius: 30px;
+  margin: 10px;
+  color: #b34d91;
+  background: white;
   font-size: 16px;
-  margin: 8px;
+  cursor: pointer;
 }
 
-.action:hover {
-  background: #ca3972;
-}
-
-.hidden-note {
+.hidden-message {
   display: none;
-  background: #fff0f5;
-  padding: 15px;
-  border-radius: 12px;
-  margin-top: 10px;
+  margin-top: 20px;
+  padding: 18px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 15px;
 }
 
-.photo {
-  width: 100%;
+#photoPreview img {
+  max-width: 100%;
+  max-height: 250px;
   border-radius: 15px;
-  margin-top: 12px;
+  margin: 8px;
 }
 
 .heart {
   position: fixed;
   top: -30px;
-  color: #f06292;
-  animation: fall linear infinite;
+  animation: fall linear forwards;
   pointer-events: none;
-  z-index: 0;
 }
 
 @keyframes fall {
   to {
     transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
   }
 }
 
-footer {
-  padding: 30px;
-  color: #c03970;
+input[type="file"] {
+  max-width: 100%;
+  margin: 12px;
 }
 </style>
 </head>
 
 <body>
 
-<!-- EKRAN PIN -->
-
-<div id="lockscreen">
+<!-- EKRAN BLOKADY -->
+<section id="lockscreen">
 
   <div class="clock" id="clock">00:00</div>
+  <div class="date" id="date"></div>
 
-  <div class="date" id="date">
-    Prezent dla Heleny ❤️
+  <div class="lock-icon">🔒</div>
+  <div class="lock-title">Wpisz kod dostępu</div>
+
+  <div class="dots" id="dots">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
   </div>
-
-  <h2>Wpisz kod dostępu</h2>
-  <p class="subtitle">Wprowadź swój tajny PIN 💗</p>
-
-  <div class="pin-dots" id="pinDots">
-    <span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
-  </div>
-
-  <p id="pinerror"></p>
 
   <div class="keypad">
-    <button onclick="pressPin('1')">1</button>
-    <button onclick="pressPin('2')">2</button>
-    <button onclick="pressPin('3')">3</button>
+    <button class="key" onclick="pressPin('1')">1</button>
+    <button class="key" onclick="pressPin('2')">2</button>
+    <button class="key" onclick="pressPin('3')">3</button>
 
-    <button onclick="pressPin('4')">4</button>
-    <button onclick="pressPin('5')">5</button>
-    <button onclick="pressPin('6')">6</button>
+    <button class="key" onclick="pressPin('4')">4</button>
+    <button class="key" onclick="pressPin('5')">5</button>
+    <button class="key" onclick="pressPin('6')">6</button>
 
-    <button onclick="pressPin('7')">7</button>
-    <button onclick="pressPin('8')">8</button>
-    <button onclick="pressPin('9')">9</button>
+    <button class="key" onclick="pressPin('7')">7</button>
+    <button class="key" onclick="pressPin('8')">8</button>
+    <button class="key" onclick="pressPin('9')">9</button>
 
-    <button class="zero" onclick="pressPin('0')">0</button>
+    <div class="empty-key"></div>
+    <button class="key" onclick="pressPin('0')">0</button>
+    <button class="delete-key" onclick="deletePin()" aria-label="Usuń ostatnią cyfrę">⌫</button>
   </div>
 
-  <button class="delete-pin" onclick="deletePin()">
-    Usuń ostatnią cyfrę
-  </button>
+  <div class="error" id="error"></div>
 
-</div>
+</section>
 
-<!-- ZAWARTOŚĆ PREZENTU -->
+<!-- PREZENT -->
+<section id="gift">
 
-<main id="gift">
+  <div class="gift-card">
+    <h1>🎁 Dla Helenki ❤️</h1>
 
-<header>
-  <h1>🎁 Prezent dla Heleny ❤️</h1>
-  <p>Przygotowałem coś specjalnego tylko dla Ciebie!</p>
-</header>
+    <h2>Hej, Helenko! 💗</h2>
 
-<div class="container">
-  <h2>💗 Dla Ciebie, Heleno!</h2>
+    <p>
+      To jest Twój wyjątkowy prezent!
+      Mam nadzieję, że wywoła uśmiech na Twojej twarzy.
+      Zasługujesz na wszystko, co najlepsze! 🌸
+    </p>
 
-  <p>
-    Chciałem przygotować dla Ciebie coś wyjątkowego.
-    Mam nadzieję, że ten prezent wywoła uśmiech
-    na Twojej twarzy!
-  </p>
+    <h2>💌 Wiadomość dla Ciebie</h2>
 
-  <h2>🌸 Kilka słów od serca</h2>
+    <button class="gift-button" onclick="showMessage()">
+      Otwórz wiadomość
+    </button>
 
-  <p>
-    Dziękuję Ci za wszystkie wspólne chwile,
-    rozmowy, śmiech i wspomnienia.
-    Jesteś wyjątkową osobą i pamiętaj o tym każdego dnia!
-  </p>
-</div>
+    <div class="hidden-message" id="message">
+      <h2>Kochana Helenko! ❤️</h2>
+      <p>
+        Pamiętaj, że jesteś wyjątkowa.
+        Życzę Ci mnóstwa radości, szczęścia,
+        spełnienia marzeń i pięknych chwil!
+        Nigdy się nie zmieniaj! 💕
+      </p>
+    </div>
 
-<div class="container">
-  <h2>💌 Tajna wiadomość</h2>
+    <h2>🎉 Niespodzianka</h2>
 
-  <p>Kliknij, aby odkryć wiadomość!</p>
+    <button class="gift-button" onclick="surprise()">
+      Kliknij po niespodziankę!
+    </button>
 
-  <button class="action" onclick="toggleNote('note')">
-    Odkryj wiadomość 💕
-  </button>
+    <p id="surpriseText"></p>
 
-  <div id="note" class="hidden-note">
-    Heleno, nigdy nie zapominaj, jak wiele znaczysz
-    dla swoich bliskich. Życzę Ci mnóstwa szczęścia,
-    radości i pięknych chwil! ❤️
+    <h2>📸 Nasze zdjęcia</h2>
+
+    <p>Możesz wybrać zdjęcia z telefonu:</p>
+
+    <input type="file" accept="image/*" multiple onchange="showPhotos(event)">
+
+    <div id="photoPreview"></div>
+
+    <h2>💖 Mały quiz</h2>
+
+    <p>Jak bardzo jesteś wyjątkowa?</p>
+
+    <button class="gift-button" onclick="quiz()">
+      Sprawdź odpowiedź
+    </button>
+
+    <p id="quizResult"></p>
+
+    <h2>Koniec prezentu? Nieee! ❤️</h2>
+    <p>Przesyłam Ci milion wirtualnych serduszek! 💗</p>
+
   </div>
-</div>
 
-<div class="container">
-  <h2>🎉 Niespodzianka!</h2>
+</section>
 
-  <p>Kliknij i odkryj niespodziankę!</p>
+<script>
+const SECRET_PIN = "11052012";
+let enteredPin = "";
 
-  <button class="action" onclick="showSurprise()">
-    Kliknij mnie! 🎁
-  </button>
+function updateClock() {
+  const now = new Date();
 
-  <div id="surprise" hidden>
-    <h2>❤️ Jesteś wspaniała! ❤️</h2>
-    <p>Ten prezent został przygotowany specjalnie dla Ciebie!</p>
-    <div style="font-size:45px">🌷💗
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("pl-PL", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("pl-PL", {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+function updateDots() {
+  const dots = document.querySelectorAll(".dot");
+
+  dots.forEach((dot, index) => {
+    dot.classList.toggle("filled", index < enteredPin.length);
+  });
+}
+
+function pressPin(number) {
+  if (enteredPin.length >= 8) return;
+
+  enteredPin += number;
+  updateDots();
+
+  if (enteredPin.length === 8) {
+    setTimeout(checkPin, 200);
+  }
+}
+
+function deletePin() {
+  enteredPin = enteredPin.slice(0, -1);
+  updateDots();
+  document.getElementById("error").textContent = "";
+}
+
+function checkPin() {
+  if (enteredPin === SECRET_PIN) {
+    unlock();
+  } else {
+    document.getElementById("error").textContent =
+      "Nieprawidłowy kod. Spróbuj ponownie ❤️";
+
+    enteredPin = "";
+    updateDots();
+  }
+}
+
+function unlock() {
+  document.getElementById("lockscreen").style.display = "none";
+  document.getElementById("gift").style.display = "block";
+  startHearts();
+}
+
+function showMessage() {
+  const message = document.getElementById("message");
+
+  message.style.display =
+    message.style.display === "block" ? "none" : "block";
+}
+
+function surprise() {
+  document.getElementById("surpriseText").textContent =
+    "🎉 Jesteś najlepszą siostrzyczką! Niech każdy dzień będzie pełen radości! ❤️";
+}
+
+function quiz() {
+  document.getElementById("quizResult").textContent =
+    "Odpowiedź: 1000000000%! 💗";
+}
+
+function showPhotos(event) {
+  const preview = document.getElementById("photoPreview");
+  preview.innerHTML = "";
+
+  Array.from(event.target.files).forEach(file => {
+    if (!file.type.startsWith("image/")) return;
+
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    preview.appendChild(img);
+  });
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = ["❤️", "💗", "💕", "💖"][
+      Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+  }, 400);
+}
+</script>
+
+</body>
+</html>
