@@ -192,7 +192,6 @@ input[type="file"] {
 
 <body>
 
-<!-- EKRAN BLOKADY -->
 <section id="lockscreen">
 
   <div class="clock" id="clock">00:00</div>
@@ -234,7 +233,6 @@ input[type="file"] {
 
 </section>
 
-<!-- PREZENT -->
 <section id="gift">
 
   <div class="gift-card">
@@ -332,6 +330,7 @@ function updateDots() {
 function pressPin(number) {
   if (enteredPin.length >= 8) return;
 
+  document.getElementById("error").textContent = "";
   enteredPin += number;
   updateDots();
 
