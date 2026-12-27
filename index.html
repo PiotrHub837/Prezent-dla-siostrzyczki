@@ -13,16 +13,123 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#ffe0ec,#ffc4d8,#fff0f5);
+  background: #ffe4ef;
   color: #79334f;
   text-align: center;
-  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* EKRAN BLOKADY */
+
+#lockscreen {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(160deg,#f8b5ce,#e879a5,#a94c80);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.clock {
+  font-size: 75px;
+  font-weight: 200;
+  letter-spacing: 2px;
+}
+
+.date {
+  font-size: 18px;
+  margin-bottom: 35px;
+}
+
+#lockscreen h2 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  opacity: .9;
+  margin-bottom: 25px;
+}
+
+.pin-dots {
+  display: flex;
+  gap: 12px;
+  margin: 15px 0 25px;
+}
+
+.pin-dots span {
+  width: 13px;
+  height: 13px;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.pin-dots span.filled {
+  background: white;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3,72px);
+  gap: 13px;
+  justify-content: center;
+}
+
+.keypad button {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid #ffffff80;
+  background: #ffffff35;
+  color: white;
+  font-size: 27px;
+  margin: 0;
+}
+
+.keypad button:active {
+  background: #ffffff85;
+}
+
+.keypad .zero {
+  grid-column: 2;
+}
+
+.delete-pin {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  margin-top: 20px;
+  font-size: 15px;
+}
+
+#pinerror {
+  min-height: 22px;
+  color: white;
+  font-size: 14px;
+}
+
+/* PREZENT */
+
+#gift {
+  display: none;
+  padding: 20px 0;
+  background: linear-gradient(135deg,#ffe0ec,#ffc4d8,#fff0f5);
+  min-height: 100vh;
 }
 
 header {
-  padding: 30px 15px;
+  padding: 25px 10px;
 }
 
 h1 {
@@ -39,37 +146,26 @@ h1 {
   box-shadow: 0 8px 25px #d77b9b55;
 }
 
-input {
-  padding: 14px;
-  width: 100%;
-  border: 2px solid #f3a5c1;
-  border-radius: 12px;
-  font-size: 18px;
-  text-align: center;
-  margin: 12px 0;
+.container h2 {
+  color: #c03970;
 }
 
-button {
+.container p {
+  line-height: 1.7;
+}
+
+.action {
   background: #e85d91;
   color: white;
   border: none;
   padding: 13px 22px;
   border-radius: 30px;
   font-size: 16px;
-  cursor: pointer;
   margin: 8px;
 }
 
-button:hover {
+.action:hover {
   background: #ca3972;
-}
-
-#gift {
-  display: none;
-}
-
-#pinerror {
-  color: #d12b65;
 }
 
 .hidden-note {
@@ -80,13 +176,19 @@ button:hover {
   margin-top: 10px;
 }
 
+.photo {
+  width: 100%;
+  border-radius: 15px;
+  margin-top: 12px;
+}
+
 .heart {
   position: fixed;
   top: -30px;
   color: #f06292;
   animation: fall linear infinite;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
 }
 
 @keyframes fall {
@@ -95,213 +197,110 @@ button:hover {
   }
 }
 
-.photo {
-  width: 100%;
-  border-radius: 15px;
-  margin-top: 12px;
-}
-
 footer {
   padding: 30px;
+  color: #c03970;
 }
 </style>
 </head>
 
 <body>
 
+<!-- EKRAN PIN -->
+
+<div id="lockscreen">
+
+  <div class="clock" id="clock">00:00</div>
+
+  <div class="date" id="date">
+    Prezent dla Heleny ❤️
+  </div>
+
+  <h2>Wpisz kod dostępu</h2>
+  <p class="subtitle">Wprowadź swój tajny PIN 💗</p>
+
+  <div class="pin-dots" id="pinDots">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <p id="pinerror"></p>
+
+  <div class="keypad">
+    <button onclick="pressPin('1')">1</button>
+    <button onclick="pressPin('2')">2</button>
+    <button onclick="pressPin('3')">3</button>
+
+    <button onclick="pressPin('4')">4</button>
+    <button onclick="pressPin('5')">5</button>
+    <button onclick="pressPin('6')">6</button>
+
+    <button onclick="pressPin('7')">7</button>
+    <button onclick="pressPin('8')">8</button>
+    <button onclick="pressPin('9')">9</button>
+
+    <button class="zero" onclick="pressPin('0')">0</button>
+  </div>
+
+  <button class="delete-pin" onclick="deletePin()">
+    Usuń ostatnią cyfrę
+  </button>
+
+</div>
+
+<!-- ZAWARTOŚĆ PREZENTU -->
+
+<main id="gift">
+
 <header>
   <h1>🎁 Prezent dla Heleny ❤️</h1>
   <p>Przygotowałem coś specjalnego tylko dla Ciebie!</p>
 </header>
 
-<div class="container" id="lockscreen">
-  <h2>🔐 Tajny prezent</h2>
-  <p>Wpisz tajny kod, żeby otworzyć niespodziankę ❤️</p>
+<div class="container">
+  <h2>💗 Dla Ciebie, Heleno!</h2>
 
-  <input
-    type="password"
-    id="pininput"
-    placeholder="Wpisz PIN"
-    inputmode="numeric"
-    autocomplete="off"
-  >
+  <p>
+    Chciałem przygotować dla Ciebie coś wyjątkowego.
+    Mam nadzieję, że ten prezent wywoła uśmiech
+    na Twojej twarzy!
+  </p>
 
-  <button onclick="unlock()">Otwórz prezent ❤️</button>
+  <h2>🌸 Kilka słów od serca</h2>
 
-  <p id="pinerror"></p>
+  <p>
+    Dziękuję Ci za wszystkie wspólne chwile,
+    rozmowy, śmiech i wspomnienia.
+    Jesteś wyjątkową osobą i pamiętaj o tym każdego dnia!
+  </p>
 </div>
 
-<main id="gift">
+<div class="container">
+  <h2>💌 Tajna wiadomość</h2>
 
-  <div class="container">
-    <h2>💗 Dla Ciebie, Heleno!</h2>
-    <p>
-      Chciałem przygotować dla Ciebie coś wyjątkowego.
-      Mam nadzieję, że ten prezent wywoła uśmiech
-      na Twojej twarzy!
-    </p>
+  <p>Kliknij, aby odkryć wiadomość!</p>
 
-    <h2>🌸 Kilka słów od serca</h2>
-    <p>
-      Dziękuję Ci za wszystkie wspólne chwile,
-      rozmowy, śmiech i wspomnienia.
-      Jesteś wyjątkową osobą!
-    </p>
+  <button class="action" onclick="toggleNote('note')">
+    Odkryj wiadomość 💕
+  </button>
+
+  <div id="note" class="hidden-note">
+    Heleno, nigdy nie zapominaj, jak wiele znaczysz
+    dla swoich bliskich. Życzę Ci mnóstwa szczęścia,
+    radości i pięknych chwil! ❤️
   </div>
+</div>
 
-  <div class="container">
-    <h2>💌 Tajna wiadomość</h2>
-    <button onclick="toggleNote('note')">
-      Odkryj wiadomość 💕
-    </button>
+<div class="container">
+  <h2>🎉 Niespodzianka!</h2>
 
-    <div id="note" class="hidden-note">
-      Heleno, nigdy nie zapominaj, jak wiele znaczysz
-      dla swoich bliskich. Życzę Ci mnóstwa szczęścia,
-      radości i pięknych chwil! ❤️
-    </div>
-  </div>
+  <p>Kliknij i odkryj niespodziankę!</p>
 
-  <div class="container">
-    <h2>🎉 Niespodzianka!</h2>
-    <button onclick="showSurprise()">Kliknij mnie! 🎁</button>
+  <button class="action" onclick="showSurprise()">
+    Kliknij mnie! 🎁
+  </button>
 
-    <div id="surprise" hidden>
-      <h2>❤️ Jesteś wspaniała! ❤️</h2>
-      <p>Ten prezent został przygotowany specjalnie dla Ciebie!</p>
-      <div style="font-size:45px">🌷💗🌷</div>
-    </div>
-  </div>
-
-  <div class="container">
-    <h2>📸 Nasze wspomnienia</h2>
-    <p>Wybierz zdjęcia ze swojego urządzenia.</p>
-
-    <input
-      type="file"
-      accept="image/*"
-      multiple
-      onchange="addPhoto(this)"
-    >
-
-    <div id="photos"></div>
-  </div>
-
-  <div class="container">
-    <h2>💕 Mały quiz</h2>
-    <p>Jaki kolor kojarzy się z miłością?</p>
-
-    <button onclick="quizAnswer(false)">Niebieski</button>
-    <button onclick="quizAnswer(true)">Różowy</button>
-    <button onclick="quizAnswer(false)">Zielony</button>
-
-    <p id="quizresult"></p>
-  </div>
-
-</main>
-
-<footer>
-  Zrobione z ❤️ dla Heleny
-</footer>
-
-<script>
-"use strict";
-
-// TAJNY PIN
-const SECRET_PIN = "11052012";
-
-// LOGOWANIE
-function unlock() {
-  const input = document.getElementById("pininput");
-  const entered = input.value.trim();
-
-  const lockscreen = document.getElementById("lockscreen");
-  const gift = document.getElementById("gift");
-  const error = document.getElementById("pinerror");
-
-  if (entered === SECRET_PIN) {
-    error.textContent = "";
-    lockscreen.style.display = "none";
-    gift.style.display = "block";
-  } else {
-    error.textContent =
-      "Nieprawidłowy PIN. Spróbuj jeszcze raz ❤️";
-    input.value = "";
-    input.focus();
-  }
-}
-
-// ENTER
-document.getElementById("pininput")
-  .addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-      unlock();
-    }
-  });
-
-// WIADOMOŚCI
-function toggleNote(id) {
-  const note = document.getElementById(id);
-
-  note.style.display =
-    note.style.display === "block" ? "none" : "block";
-}
-
-// NIESPODZIANKA
-function showSurprise() {
-  document.getElementById("surprise").hidden = false;
-}
-
-// ZDJĘCIA
-function addPhoto(input) {
-  if (!input.files) return;
-
-  const photos = document.getElementById("photos");
-
-  for (const file of input.files) {
-    if (!file.type.startsWith("image/")) continue;
-
-    const img = document.createElement("img");
-    img.src = URL.createObjectURL(file);
-    img.className = "photo";
-
-    photos.appendChild(img);
-  }
-}
-
-// QUIZ
-let quizScore = 0;
-let quizCount = 0;
-
-function quizAnswer(correct) {
-  if (quizCount >= 3) return;
-
-  quizCount++;
-
-  if (correct) quizScore++;
-
-  document.getElementById("quizresult").textContent =
-    quizCount === 3
-    ? "Wynik: " + quizScore + "/3 ❤️ Dziękuję za udział!"
-    : (correct ? "Dobrze! ❤️ " : "Spróbuj jeszcze raz! ♡ ") +
-      "(" + quizCount + "/3)";
-}
-
-// SPADAJĄCE SERDUSZKA
-for (let i = 0; i < 24; i++) {
-  const heart = document.createElement("span");
-
-  heart.className = "heart";
-  heart.textContent = "♥";
-  heart.style.left = Math.random() * 100 + "%";
-  heart.style.fontSize = (12 + Math.random() * 22) + "px";
-  heart.style.animationDelay = Math.random() * 10 + "s";
-  heart.style.animationDuration = (8 + Math.random() * 8) + "s";
-
-  document.body.appendChild(heart);
-}
-</script>
-
-</body>
-</html>
-```
+  <div id="surprise" hidden>
+    <h2>❤️ Jesteś wspaniała! ❤️</h2>
+    <p>Ten prezent został przygotowany specjalnie dla Ciebie!</p>
+    <div style="font-size:45px">🌷💗
